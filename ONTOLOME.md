@@ -21,6 +21,11 @@ not establish workplace accuracy or inspection benefit.
 
 - Consume public canonical objects and preserve occurrence/definition separation,
   raw fields, terminal roles, defaults and explicit call overrides.
+- Canonical artifact extensions are producer data, excluded from the existing
+  core input identity and structural comparison findings. Namespace-only changes
+  do not invalidate that identity; diagnostics and the existing core ordering
+  policy remain included. Comparison reports are structural views, not preserving
+  exporters of arbitrary annotations. Cross-unit direction, 2026-10-06.
 - Search across hierarchy. Repeated search features yield candidate classes,
   not identities. All assignments remain tentative and their alternatives coupled.
 - Keep global scoping assumptions, missing semantic information, opaque regions,

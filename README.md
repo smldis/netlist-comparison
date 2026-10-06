@@ -19,6 +19,11 @@ and reports raw differences **conditional on those pairings**. It preserves
 hierarchy locations, shared definitions, alternatives and unresolved regions.
 Output is structured JSON; names are labels, not inferred circuit functions.
 
+Namespaced annotations in canonical files remain producer data. Structural input
+identity and comparison findings exclude that envelope; diagnostics and existing
+core fields retain their earlier identity semantics. Comparison results are
+structural views, not annotation-preserving artifact exports.
+
 ## Start without reading a manual
 
 Run `netlist-compare` for a quick-start guide, `netlist-compare --guide` for the

@@ -9,6 +9,9 @@ from .model import View
 
 def identity(netlist):
     document = asdict(netlist)
+    # Preserve the existing represented-core identity across annotation changes.
+    # Diagnostics and existing ordering policy remain part of this contract.
+    document.pop("extensions", None)
     document["subcircuits"] = sorted(document["subcircuits"], key=lambda c: c["name"].casefold())
     for c in [document["top"], *document["subcircuits"]]:
         c["devices"] = sorted(c["devices"], key=lambda d: d["name"].casefold())
