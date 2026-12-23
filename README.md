@@ -168,7 +168,7 @@ Use sibling checkouts to reproduce the reviewed dependency state:
 
 ```bash
 git clone https://github.com/smldis/spice-canonical.git
-git -C spice-canonical checkout 7452879264d4b1b5d86b5a12734a4b7fa413e02c
+git -C spice-canonical checkout 15de73533bd18426f4f4ffeb5c2d701f49f66f05
 git clone https://github.com/smldis/netlist-comparison.git
 cd netlist-comparison
 python -m venv .venv
