@@ -21,7 +21,9 @@ Output is structured JSON; names are labels, not inferred circuit functions.
 
 Namespaced annotations in canonical files remain producer data. Structural input
 identity and comparison findings exclude that envelope; diagnostics and existing
-core fields retain their earlier identity semantics. Comparison results are
+core fields retain their earlier identity semantics. Empty scoped `.PARAM`
+assignment lists preserve previous identities; nonempty assignments remain part
+of the core fingerprint. Comparison results are
 structural views, not annotation-preserving artifact exports.
 
 ## Start without reading a manual

@@ -14,6 +14,10 @@ def identity(netlist):
     document.pop("extensions", None)
     document["subcircuits"] = sorted(document["subcircuits"], key=lambda c: c["name"].casefold())
     for c in [document["top"], *document["subcircuits"]]:
+        # Empty .PARAM declarations add no represented core information.
+        # Preserve identities from before canonical assignments were recorded.
+        if not c.get("parameter_assignments"):
+            c.pop("parameter_assignments", None)
         c["devices"] = sorted(c["devices"], key=lambda d: d["name"].casefold())
     return hashlib.sha256(json.dumps(document, sort_keys=True, default=str).encode()).hexdigest()
 

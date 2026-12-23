@@ -34,3 +34,11 @@ def test_unknown_namespaces_leave_structural_comparison_findings_unchanged():
         k: v for k, v in extended.items() if k != "metrics"}
     assert {k: v for k, v in plain["metrics"].items() if k != "seconds"} == {
         k: v for k, v in extended["metrics"].items() if k != "seconds"}
+
+
+def test_nonempty_scoped_parameter_assignments_remain_core_identity():
+    base = from_text("R1 out 0 1k\n")
+    a = from_text(".param gain=1\nR1 out 0 1k\n")
+    b = from_text(".param gain=2\nR1 out 0 1k\n")
+    assert identity(a) != identity(base)
+    assert identity(a) != identity(b)
