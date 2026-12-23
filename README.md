@@ -19,6 +19,13 @@ and reports raw differences **conditional on those pairings**. It preserves
 hierarchy locations, shared definitions, alternatives and unresolved regions.
 Output is structured JSON; names are labels, not inferred circuit functions.
 
+Namespaced annotations in canonical files remain producer data. Structural input
+identity and comparison findings exclude that envelope; diagnostics and existing
+core fields retain their earlier identity semantics. Empty scoped `.PARAM`
+assignment lists preserve previous identities; nonempty assignments remain part
+of the core fingerprint. Comparison results are
+structural views, not annotation-preserving artifact exports.
+
 ## Start without reading a manual
 
 Run `netlist-compare` for a quick-start guide, `netlist-compare --guide` for the
@@ -161,7 +168,7 @@ Use sibling checkouts to reproduce the reviewed dependency state:
 
 ```bash
 git clone https://github.com/smldis/spice-canonical.git
-git -C spice-canonical checkout 7452879264d4b1b5d86b5a12734a4b7fa413e02c
+git -C spice-canonical checkout 15de73533bd18426f4f4ffeb5c2d701f49f66f05
 git clone https://github.com/smldis/netlist-comparison.git
 cd netlist-comparison
 python -m venv .venv
